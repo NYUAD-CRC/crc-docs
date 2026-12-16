@@ -111,6 +111,7 @@
 <li class="toctree-l3"><a class="reference internal" href="#state-of-the-file-in-archive">State of the file in <code class="docutils literal notranslate"><span class="pre">$ARCHIVE</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="#how-to-identify-the-state-of-a-file">How to identify the state of a file</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#how-to-archive-and-de-archive">How to Archive and De Archive</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#archive-retrieval-delays">Archive retrieval delays</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#quick-glance-into-the-archive-commands">Quick Glance into the archive commands</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#summary">Summary</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#best-practices">Best Practices</a></li>
@@ -404,6 +405,18 @@ hence the time taken for the moving out would depend on the state of the file (r
 <p>Any operation performed on the archive files would first auto transfer the file to the <code class="docutils literal notranslate"><span class="pre">exists</span> <span class="pre">archived</span> <span class="pre">state</span></code> before
 performing the operation.</p>
 </div>
+</div>
+<div class="section" id="archive-retrieval-delays">
+<h2>Archive retrieval delays<a class="headerlink" href="#archive-retrieval-delays" title="Permalink to this heading">¶</a></h2>
+<p>Retrieval may be delayed if the required tapes are outside the tape library. Due to the library’s limited capacity,
+tapes containing data that has not been accessed for a long time may be manually removed to make room for more recently
+accessed data. Retrieving files from these tapes requires system administrators to physically reload them into the library
+before the recall can proceed.</p>
+<p>Start archive retrieval requests using <code class="docutils literal notranslate"><span class="pre">dmfget</span></code> as usual, and monitor progress using <code class="docutils literal notranslate"><span class="pre">dmfmonitor</span></code>. If the number of files in the
+released state does not decrease for one hour or more after starting a recall, email <strong>jubail.support&#64;nyu.edu</strong> so the Jubail
+support team can investigate promptly.</p>
+<p>As a regular user, you cannot determine whether a tape is outside the library from the file status. Continue to initiate recalls
+using <code class="docutils literal notranslate"><span class="pre">dmfget</span></code>, and contact support if progress stalls as described above.</p>
 </div>
 <div class="section" id="quick-glance-into-the-archive-commands">
 <h2>Quick Glance into the archive commands<a class="headerlink" href="#quick-glance-into-the-archive-commands" title="Permalink to this heading">¶</a></h2>
