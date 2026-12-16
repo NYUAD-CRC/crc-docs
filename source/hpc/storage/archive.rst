@@ -201,6 +201,21 @@ A simple dearchiving would have the following steps:
   performing the operation.
 
 
+Archive retrieval delays
+------------------------
+Retrieval may be delayed if the required tapes are outside the tape library. Due to the library’s limited capacity, 
+tapes containing data that has not been accessed for a long time may be manually removed to make room for more recently 
+accessed data. Retrieving files from these tapes requires system administrators to physically reload them into the library 
+before the recall can proceed.
+
+Start archive retrieval requests using ``dmfget`` as usual, and monitor progress using ``dmfmonitor``. If the number of files in the 
+released state does not decrease for one hour or more after starting a recall, email **jubail.support@nyu.edu** so the Jubail 
+support team can investigate promptly.
+
+As a regular user, you cannot determine whether a tape is outside the library from the file status. Continue to initiate recalls 
+using ``dmfget``, and contact support if progress stalls as described above.
+
+
 
 Quick Glance into the archive commands
 --------------------------------------
